@@ -1,0 +1,143 @@
+[
+  {
+    "width": 320,
+    "height": 140,
+    "className": "c-header js-header t_header",
+    "hidden": [
+      {
+        "cls": "c-header__slogans-container",
+        "display": "none",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogans",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 0
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "height": 65,
+    "className": "c-header js-header t_header",
+    "hidden": [
+      {
+        "cls": "c-header__slogans-container",
+        "display": "none",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogans",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 0
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 0
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 0
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 215,
+    "className": "c-header js-header t_header",
+    "hidden": [
+      {
+        "cls": "c-header__slogans-container",
+        "display": "block",
+        "height": 38
+      },
+      {
+        "cls": "c-header__slogans",
+        "display": "flex",
+        "height": 38
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 38
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 15
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 38
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 15
+      },
+      {
+        "cls": "c-header__slogan",
+        "display": "flex",
+        "height": 38
+      },
+      {
+        "cls": "[object SVGAnimatedString]",
+        "display": "block",
+        "height": 15
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Streaming — layout first</title>
+    <link rel="stylesheet" href="/css/demo.css">
+</head>
+<body class="stream-layout">
+    <header class="site-header">
+        <h1>Sklep Demo <span class="badge badge-streaming">{{ mode|default('streaming') }}</span></h1>
+        <p>Nagłówek w pierwszym chunku HTTP — wysłany przed ciężkim body.</p>
+    </header>
+    <footer class="site-footer">
+        <p>Stopka w pierwszym chunku (wire order przed body). Wizualnie na dole dzięki CSS flex <code>order</code>.</p>
+    </footer>
+{% flush %}

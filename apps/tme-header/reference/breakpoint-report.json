@@ -1,0 +1,212 @@
+[
+  {
+    "width": 320,
+    "height": 140,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 65,
+        "y": 0,
+        "width": 100,
+        "height": 85,
+        "top": 0,
+        "right": 165,
+        "bottom": 85,
+        "left": 65
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 375,
+    "height": 140,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 65,
+        "y": 0,
+        "width": 100,
+        "height": 85,
+        "top": 0,
+        "right": 165,
+        "bottom": 85,
+        "left": 65
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 480,
+    "height": 140,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 65,
+        "y": 0,
+        "width": 100,
+        "height": 85,
+        "top": 0,
+        "right": 165,
+        "bottom": 85,
+        "left": 65
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 600,
+    "height": 140,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 65,
+        "y": 0,
+        "width": 100,
+        "height": 85,
+        "top": 0,
+        "right": 165,
+        "bottom": 85,
+        "left": 65
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 768,
+    "height": 65,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 75,
+        "y": 0,
+        "width": 75,
+        "height": 65,
+        "top": 0,
+        "right": 150,
+        "bottom": 65,
+        "left": 75
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 900,
+    "height": 65,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 75,
+        "y": 0,
+        "width": 75,
+        "height": 65,
+        "top": 0,
+        "right": 150,
+        "bottom": 65,
+        "left": 75
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 1024,
+    "height": 65,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 75,
+        "y": 0,
+        "width": 75,
+        "height": 65,
+        "top": 0,
+        "right": 150,
+        "bottom": 65,
+        "left": 75
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 1100,
+    "height": 65,
+    "display": {
+      "slogans": "none",
+      "topBar": "flex",
+      "search": "block",
+      "menu": "none",
+      "logo": {
+        "x": 75,
+        "y": 0,
+        "width": 75,
+        "height": 65,
+        "top": 0,
+        "right": 150,
+        "bottom": 65,
+        "left": 75
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 1280,
+    "height": 215,
+    "display": {
+      "slogans": "block",
+      "topBar": "grid",
+      "search": "block",
+      "menu": "flex",
+      "logo": {
+        "x": 10,
+        "y": 76,
+        "width": 160,
+        "height": 139,
+        "top": 76,
+        "right": 170,
+        "bottom": 215,
+        "left": 10
+      },
+      "icons": 3
+    }
+  },
+  {
+    "width": 1440,
+    "height": 215,
+    "display": {
+      "slogans": "block",
+      "topBar": "grid",
+      "search": "block",
+      "menu": "flex",
+      "logo": {
+        "x": 80,
+        "y": 76,
+        "width": 160,
+        "height": 139,
+        "top": 76,
+        "right": 240,
+        "bottom": 215,
+        "left": 80
+      },
+      "icons": 3
+    }
+  }
+]

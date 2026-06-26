@@ -1,0 +1,115 @@
+/* Shared demo styles */
+:root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
+    --danger: #f97316;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a { color: var(--accent); }
+
+.site-header,
+.site-footer {
+    background: var(--surface);
+    border-bottom: 1px solid #334155;
+    padding: 1rem 1.5rem;
+}
+
+.site-footer {
+    border-bottom: none;
+    border-top: 1px solid #334155;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.badge-blocking { background: #7c2d12; color: #fed7aa; }
+.badge-streaming { background: #14532d; color: #bbf7d0; }
+
+.site-main {
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.demo-banner {
+    background: #172554;
+    border: 1px solid #1d4ed8;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.catalog h2 { margin-top: 0; }
+
+.catalog-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.75rem;
+}
+
+.catalog-item {
+    background: var(--surface);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.catalog-item strong { font-size: 0.95rem; }
+.catalog-item span { color: var(--accent-2); font-weight: 600; }
+.catalog-item small { color: var(--muted); }
+
+.catalog-more { color: var(--muted); }
+
+/* Streaming layout: wire order header→footer→body, visual order header→body→footer */
+body.stream-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.stream-layout .site-header { order: 1; }
+.stream-layout .site-main { order: 2; flex: 1; }
+.stream-layout .site-footer { order: 3; }
+
+.body-loading {
+    padding: 2rem;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed #475569;
+    border-radius: 8px;
+}

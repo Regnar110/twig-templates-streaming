@@ -1,0 +1,29 @@
+parameters:
+    demo.mode: 'blocking'
+    catalog.delay_ms: '%env(int:CATALOG_DELAY_MS)%'
+    catalog.product_count: '%env(int:CATALOG_PRODUCT_COUNT)%'
+    ssr.server_url: '%env(SSR_SERVER_URL)%'
+    vite.manifest_path: '/app/shared/react-catalog/dist/client/.vite/manifest.json'
+    vite.public_base_path: '/assets/catalog'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+
+    App\Service\CatalogDataProvider:
+        arguments:
+            $delayMs: '%catalog.delay_ms%'
+            $productCount: '%catalog.product_count%'
+
+    App\Service\ReactSsrRenderer:
+        arguments:
+            $ssrServerUrl: '%ssr.server_url%'
+
+    App\Service\ViteAssetHelper:
+        arguments:
+            $manifestPath: '%vite.manifest_path%'
+            $publicBasePath: '%vite.public_base_path%'

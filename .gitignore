@@ -1,0 +1,10 @@
+/vendor/
+/node_modules/
+/apps/*/var/
+/apps/*/.env.local
+/shared/react-catalog/node_modules/
+/shared/react-catalog/dist/
+/apps/*/public/build/
+.env.local
+.idea/
+.vscode/

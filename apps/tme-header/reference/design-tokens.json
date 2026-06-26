@@ -1,0 +1,50 @@
+{
+  "source": "https://www.tme.eu/pl/ — Playwright extract 2026-06-26",
+  "fontFamily": "Lato, Lato-polyfill, Constantia, Arial, sans-serif",
+  "colors": {
+    "text": "#2e3539",
+    "textWhite": "#ffffff",
+    "linkBlue": "#183884",
+    "brandRed": "#cd0004",
+    "navBlue": "#183884",
+    "topBarBg": "#2e3539",
+    "utilityBarBg": "#f5f5f5",
+    "white": "#ffffff",
+    "borderDark": "#2e3539"
+  },
+  "layout": {
+    "containerMaxWidth": "1280px",
+    "containerPaddingX": "10px",
+    "containerMarginXDesktop": "70px",
+    "headerHeightDesktop": "215px",
+    "slogansHeight": "38px",
+    "topBarHeight": "38px",
+    "mainRowHeight": "139px",
+    "navHeight": "45px",
+    "logoWidthDesktop": "160px",
+    "logoHeightDesktop": "139px",
+    "logoPadding": "10px",
+    "navPaddingLeft": "220px",
+    "navPaddingRight": "50px",
+    "searchHeight": "45px",
+    "searchBorderWidth": "2px",
+    "searchBorderRadius": "5px",
+    "searchButtonWidth": "45px",
+    "iconSize": "25px",
+    "iconLabelSize": "12px",
+    "iconMargin": "20px 15px"
+  },
+  "typography": {
+    "baseSize": "14px",
+    "baseLineHeight": "16.1px",
+    "sloganLineHeight": "26.6px",
+    "iconLabelLineHeight": "13.8px",
+    "navFontSize": "14px",
+    "navFontWeight": "400"
+  },
+  "breakpoints": {
+    "desktop": "1280px",
+    "tablet": "768px",
+    "mobileWide": "600px"
+  }
+}
