@@ -1,0 +1,6 @@
+{% if searchServiceError is defined %}
+<div class="search-error" role="alert">
+    <strong>{{ searchServiceError.statusCode }}</strong>
+    <p>{{ searchServiceError.frontMessage }}</p>
+</div>
+{% endif %}

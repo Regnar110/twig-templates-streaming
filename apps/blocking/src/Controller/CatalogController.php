@@ -2,34 +2,49 @@
 
 namespace App\Controller;
 
+use App\Catalog\CatalogPageBuilder;
 use App\Service\CatalogDataProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Twig\Environment;
 
 final class CatalogController extends AbstractController
 {
     public function __construct(
-        private readonly CatalogDataProvider $catalogDataProvider,
+        private readonly CatalogPageBuilder $catalogPageBuilder,
+        private readonly Environment $twig,
     ) {
     }
 
     #[Route('/', name: 'home')]
     #[Route('/catalog', name: 'catalog')]
-    public function index(): Response
+    public function index(Request $request): Response
     {
         $started = microtime(true);
 
-        $catalog = $this->catalogDataProvider->getHeavyCatalog();
-        $dataFetchMs = CatalogDataProvider::elapsedMs($started);
+        $earlyRedirect = $this->catalogPageBuilder->resolveEarlyRedirect($request);
+        if ($earlyRedirect !== null) {
+            return $earlyRedirect;
+        }
 
-        $response = $this->render('catalog/index.html.twig', [
-            'catalog' => $catalog,
-            'react_props' => ['products' => $catalog],
-            'mode' => 'blocking',
-        ]);
+        $result = $this->catalogPageBuilder->build($request, 'blocking');
+        if ($result->redirect !== null) {
+            return $result->redirect;
+        }
 
-        $response->headers->set('Server-Timing', sprintf('data-fetch;dur=%.2f, total;dur=%.2f', $dataFetchMs, CatalogDataProvider::elapsedMs($started)));
+        $content = $this->twig->render('catalog/index.html.twig', $result->attributes);
+
+        $response = new Response($content);
+        $response->headers->set(
+            'Server-Timing',
+            sprintf(
+                'data-fetch;dur=%.2f, total;dur=%.2f',
+                $result->dataFetchMs,
+                CatalogDataProvider::elapsedMs($started),
+            ),
+        );
         $response->headers->set('X-Demo-Mode', 'blocking');
 
         return $response;

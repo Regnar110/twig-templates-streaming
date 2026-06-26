@@ -5,26 +5,21 @@
 {% block header %}
 <header class="site-header">
     <h1>Sklep Demo <span class="badge badge-blocking">{{ mode|default('blocking') }}</span></h1>
-    <p>Nagłówek renderowany w Twig — ale cała odpowiedź czeka na body z React SSR.</p>
+    <p>Nagłówek renderowany w Twig — cała odpowiedź czeka na <code>build()</code> + React SSR w body.</p>
+    {% include 'catalog/_breadcrumbs.html.twig' %}
 </header>
 {% endblock %}
 
 {% block body %}
 <main class="site-main">
-    <div class="demo-banner">
-        <strong>Problem TTFB:</strong> Symfony buforuje pełną odpowiedź HTML. React SSR w bloku <code>body</code>
-        blokuje wysyłkę nagłówka i stopki do przeglądarki.
-    </div>
-    {{ react_catalog(react_props)|raw }}
-    <script>
-        window.__CATALOG_PROPS__ = {{ react_props|json_encode|raw }};
-    </script>
+    {% include 'catalog/_body_content.html.twig' %}
 </main>
 {% endblock %}
 
 {% block footer %}
 <footer class="site-footer">
-    <p>Stopka sklepu — powinna być szybka, ale trafia do klienta dopiero po wyrenderowaniu body (~{{ catalog|length }} produktów).</p>
+    <p>Stopka sklepu — powinna być szybka, ale trafia do klienta dopiero po wyrenderowaniu body
+        {% if productList is defined %} (~{{ productList|length }} produktów){% endif %}.</p>
 </footer>
 {% endblock %}
 

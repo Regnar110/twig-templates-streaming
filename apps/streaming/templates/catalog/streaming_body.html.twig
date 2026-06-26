@@ -1,15 +1,4 @@
-    <main class="site-main">
-        {{ vite_client_css()|raw }}
-        <div class="body-loading" id="body-placeholder">Ładowanie katalogu produktów…</div>
-        <div class="demo-banner">
-            <strong>Rozwiązanie streaming:</strong> layout (header + footer) wysłany wcześniej.
-            Body z React SSR dociera ~{{ data_fetch_ms|default('?') }} ms później w tym samym połączeniu HTTP.
-        </div>
-        {{ react_catalog(react_props)|raw }}
-        <script>
-            window.__CATALOG_PROPS__ = {{ react_props|json_encode|raw }};
-            document.getElementById('body-placeholder')?.remove();
-        </script>
+        {% include 'catalog/_body_content.html.twig' %}
     </main>
     {{ vite_client_script()|raw }}
 </body>

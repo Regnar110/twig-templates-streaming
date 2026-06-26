@@ -32,6 +32,8 @@ final class CatalogDataProvider
                 'name' => sprintf('Produkt #%d — %s premium', $i, $category),
                 'price' => round(9.99 + ($i % 97) * 3.17, 2),
                 'category' => $category,
+                'manufacturerId' => 100 + ($i % 12),
+                'manufacturerName' => sprintf('Producent %d', 100 + ($i % 12)),
             ];
         }
 

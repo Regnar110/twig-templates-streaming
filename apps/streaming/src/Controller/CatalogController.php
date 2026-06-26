@@ -2,8 +2,11 @@
 
 namespace App\Controller;
 
+use App\Catalog\CatalogPageBuilder;
 use App\Service\CatalogDataProvider;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Routing\Attribute\Route;
 use Twig\Environment;
@@ -11,42 +14,43 @@ use Twig\Environment;
 final class CatalogController extends AbstractController
 {
     public function __construct(
-        private readonly CatalogDataProvider $catalogDataProvider,
+        private readonly CatalogPageBuilder $catalogPageBuilder,
         private readonly Environment $twig,
     ) {
     }
 
     #[Route('/', name: 'home')]
     #[Route('/catalog', name: 'catalog')]
-    public function index(): StreamedResponse
+    public function index(Request $request): Response
     {
         $started = microtime(true);
 
-        $response = new StreamedResponse(function (): void {
+        $earlyRedirect = $this->catalogPageBuilder->resolveEarlyRedirect($request);
+        if ($earlyRedirect !== null) {
+            return $earlyRedirect;
+        }
+
+        $response = new StreamedResponse(function () use ($request): void {
             $this->disableOutputBuffering();
 
-            // Phase 1: layout shell (header + footer)
-            foreach ($this->twig->load('catalog/streaming_shell.html.twig')->stream([
-                'mode' => 'streaming',
-            ]) as $chunk) {
+            foreach ($this->twig->load('catalog/streaming_shell.html.twig')->stream(
+                $this->catalogPageBuilder->shellAttributes('streaming'),
+            ) as $chunk) {
                 echo $chunk;
             }
 
-            // Padding defeats FPM/nginx buffer thresholds (~4KB).
             echo str_repeat(' ', 4096);
             StreamedResponse::closeOutputBuffers(0, true);
             flush();
 
-            // Phase 2: heavy data fetch + React SSR body
-            $dataStarted = microtime(true);
-            $catalog = $this->catalogDataProvider->getHeavyCatalog();
-            $dataFetchMs = CatalogDataProvider::elapsedMs($dataStarted);
+            $result = $this->catalogPageBuilder->build($request, 'streaming');
+            if ($result->redirect !== null) {
+                echo '<script>window.location.replace(' . json_encode($result->redirect->getTargetUrl(), JSON_THROW_ON_ERROR) . ');</script>';
 
-            foreach ($this->twig->load('catalog/streaming_body.html.twig')->stream([
-                'catalog' => $catalog,
-                'react_props' => ['products' => $catalog],
-                'data_fetch_ms' => $dataFetchMs,
-            ]) as $chunk) {
+                return;
+            }
+
+            foreach ($this->twig->load('catalog/streaming_body.html.twig')->stream($result->attributes) as $chunk) {
                 echo $chunk;
                 flush();
             }
@@ -55,7 +59,10 @@ final class CatalogController extends AbstractController
         $response->headers->set('X-Accel-Buffering', 'no');
         $response->headers->set('Cache-Control', 'no-cache, must-revalidate');
         $response->headers->set('X-Demo-Mode', 'streaming');
-        $response->headers->set('Server-Timing', sprintf('shell;desc="layout-first", total;dur=%.2f', CatalogDataProvider::elapsedMs($started)));
+        $response->headers->set(
+            'Server-Timing',
+            sprintf('shell;desc="layout-first", total;dur=%.2f', CatalogDataProvider::elapsedMs($started)),
+        );
 
         return $response;
     }

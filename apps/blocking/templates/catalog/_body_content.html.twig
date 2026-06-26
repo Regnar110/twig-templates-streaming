@@ -1,0 +1,23 @@
+{% if searchServiceError is defined %}
+    {% include 'catalog/_search_error.html.twig' %}
+{% elseif is_main_page|default(false) %}
+    {% include 'catalog/_main_page.html.twig' %}
+{% else %}
+    {% if mode|default('blocking') == 'blocking' %}
+    <div class="demo-banner">
+        <strong>Problem TTFB:</strong> Symfony buforuje pełną odpowiedź HTML. React SSR w body
+        blokuje wysyłkę nagłówka i stopki do przeglądarki.
+    </div>
+    {% else %}
+    <div class="demo-banner">
+        <strong>Rozwiązanie streaming:</strong> layout (header + footer) wysłany wcześniej.
+        Body z React SSR dociera ~{{ data_fetch_ms|default('?') }} ms później w tym samym połączeniu HTTP.
+    </div>
+    {% endif %}
+{% flush %}
+    {{ react_catalog(react_props)|raw }}
+    <script>
+        window.__CATALOG_PROPS__ = {{ react_props|json_encode|raw }};
+        document.getElementById('body-placeholder')?.remove();
+    </script>
+{% endif %}

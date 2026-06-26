@@ -95,6 +95,7 @@ a { color: var(--accent); }
 
 .catalog-more { color: var(--muted); }
 
+/* Streaming layout: wire order header→footer→body, visual order header→body→footer */
 body.stream-layout {
     display: flex;
     flex-direction: column;
@@ -111,4 +112,39 @@ body.stream-layout {
     color: var(--muted);
     border: 1px dashed #475569;
     border-radius: 8px;
+}
+
+.breadcrumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.breadcrumbs li + li::before {
+    content: "›";
+    margin-right: 0.5rem;
+    color: var(--muted);
+}
+
+.search-error {
+    background: #450a0a;
+    border: 1px solid #b91c1c;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-error strong {
+    display: block;
+    font-size: 0.8rem;
+    color: #fca5a5;
+    margin-bottom: 0.25rem;
+}
+
+.main-page h2 {
+    margin-top: 0;
 }
